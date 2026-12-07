@@ -47,6 +47,8 @@ public class DatabasesThreatFeedApiTest {
     /**
      * Download a sample of the malware threat feed (CSV)
      *
+     * Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
+     *
      * @throws ApiException if the Api call fails
      */
     @Test
@@ -70,6 +72,8 @@ public class DatabasesThreatFeedApiTest {
     /**
      * Download a sample of the phishing threat feed (CSV)
      *
+     * Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
+     *
      * @throws ApiException if the Api call fails
      */
     @Test
@@ -92,6 +96,8 @@ public class DatabasesThreatFeedApiTest {
 
     /**
      * Download a sample of the spam threat feed (CSV)
+     *
+     * Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
      *
      * @throws ApiException if the Api call fails
      */

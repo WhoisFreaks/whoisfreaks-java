@@ -325,8 +325,7 @@ public class AccountApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Key rotated </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Not allowed </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Plain-text result. The status is always 200, so read the text: success is &#x60;API Key Rotated Successfully! New API Key: &lt;new key&gt;&#x60;, an unknown key is &#x60;API Key does not exist&#x60;, and a key that cannot rotate yet gets a message saying why. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call rotateApiKeyCall(final ApiCallback _callback) throws ApiException {
@@ -381,15 +380,14 @@ public class AccountApi {
 
     /**
      * Rotate API Key
-     * Rotate API Key. Returns the file/snapshot described by this operation.
+     * Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Key rotated </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Not allowed </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Plain-text result. The status is always 200, so read the text: success is &#x60;API Key Rotated Successfully! New API Key: &lt;new key&gt;&#x60;, an unknown key is &#x60;API Key does not exist&#x60;, and a key that cannot rotate yet gets a message saying why. </td><td>  -  </td></tr>
      </table>
      */
     public String rotateApiKey() throws ApiException {
@@ -399,15 +397,14 @@ public class AccountApi {
 
     /**
      * Rotate API Key
-     * Rotate API Key. Returns the file/snapshot described by this operation.
+     * Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Key rotated </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Not allowed </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Plain-text result. The status is always 200, so read the text: success is &#x60;API Key Rotated Successfully! New API Key: &lt;new key&gt;&#x60;, an unknown key is &#x60;API Key does not exist&#x60;, and a key that cannot rotate yet gets a message saying why. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<String> rotateApiKeyWithHttpInfo() throws ApiException {
@@ -418,7 +415,7 @@ public class AccountApi {
 
     /**
      * Rotate API Key (asynchronously)
-     * Rotate API Key. Returns the file/snapshot described by this operation.
+     * Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -426,8 +423,7 @@ public class AccountApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Key rotated </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Not allowed </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Plain-text result. The status is always 200, so read the text: success is &#x60;API Key Rotated Successfully! New API Key: &lt;new key&gt;&#x60;, an unknown key is &#x60;API Key does not exist&#x60;, and a key that cannot rotate yet gets a message saying why. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call rotateApiKeyAsync(final ApiCallback<String> _callback) throws ApiException {

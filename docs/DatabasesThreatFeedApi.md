@@ -89,13 +89,14 @@ public class Example {
 
 Download a sample of the malware threat feed (CSV)
 
+Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
+
 ### Example
 ```java
 // Import classes:
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.ApiException;
 import com.whoisfreaks.client.Configuration;
-import com.whoisfreaks.client.auth.*;
 import com.whoisfreaks.client.model.*;
 import java.io.File;
 import java.time.LocalDate;
@@ -106,12 +107,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
     defaultClient.setBasePath("https://api.whoisfreaks.com");
-    
-    // Configure API key authorization: ApiKeyAuth
-    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
-    ApiKeyAuth.setApiKey("YOUR API KEY");
-    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-    //ApiKeyAuth.setApiKeyPrefix("Token");
 
     DatabasesThreatFeedApi apiInstance = new DatabasesThreatFeedApi(defaultClient);
     try {
@@ -137,7 +132,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -227,13 +222,14 @@ public class Example {
 
 Download a sample of the phishing threat feed (CSV)
 
+Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
+
 ### Example
 ```java
 // Import classes:
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.ApiException;
 import com.whoisfreaks.client.Configuration;
-import com.whoisfreaks.client.auth.*;
 import com.whoisfreaks.client.model.*;
 import java.io.File;
 import java.time.LocalDate;
@@ -244,12 +240,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
     defaultClient.setBasePath("https://api.whoisfreaks.com");
-    
-    // Configure API key authorization: ApiKeyAuth
-    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
-    ApiKeyAuth.setApiKey("YOUR API KEY");
-    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-    //ApiKeyAuth.setApiKeyPrefix("Token");
 
     DatabasesThreatFeedApi apiInstance = new DatabasesThreatFeedApi(defaultClient);
     try {
@@ -275,7 +265,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -365,13 +355,14 @@ public class Example {
 
 Download a sample of the spam threat feed (CSV)
 
+Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
+
 ### Example
 ```java
 // Import classes:
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.ApiException;
 import com.whoisfreaks.client.Configuration;
-import com.whoisfreaks.client.auth.*;
 import com.whoisfreaks.client.model.*;
 import java.io.File;
 import java.time.LocalDate;
@@ -382,12 +373,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
     defaultClient.setBasePath("https://api.whoisfreaks.com");
-    
-    // Configure API key authorization: ApiKeyAuth
-    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
-    ApiKeyAuth.setApiKey("YOUR API KEY");
-    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-    //ApiKeyAuth.setApiKeyPrefix("Token");
 
     DatabasesThreatFeedApi apiInstance = new DatabasesThreatFeedApi(defaultClient);
     try {
@@ -413,7 +398,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 

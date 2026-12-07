@@ -89,7 +89,7 @@ public class Example {
 
 IP to City Snapshot Status
 
-IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 ### Example
 ```java
@@ -97,7 +97,6 @@ IP to City Snapshot Status. Returns the file/snapshot described by this operatio
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.ApiException;
 import com.whoisfreaks.client.Configuration;
-import com.whoisfreaks.client.auth.*;
 import com.whoisfreaks.client.model.*;
 import java.io.File;
 import java.time.LocalDate;
@@ -108,12 +107,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
     defaultClient.setBasePath("https://api.whoisfreaks.com");
-    
-    // Configure API key authorization: ApiKeyAuth
-    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
-    ApiKeyAuth.setApiKey("YOUR API KEY");
-    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-    //ApiKeyAuth.setApiKeyPrefix("Token");
 
     DatabasesIpGeolocationApi apiInstance = new DatabasesIpGeolocationApi(defaultClient);
     try {
@@ -139,7 +132,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -231,7 +224,7 @@ public class Example {
 
 IP to Country Snapshot Status
 
-IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 ### Example
 ```java
@@ -239,7 +232,6 @@ IP to Country Snapshot Status. Returns the file/snapshot described by this opera
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.ApiException;
 import com.whoisfreaks.client.Configuration;
-import com.whoisfreaks.client.auth.*;
 import com.whoisfreaks.client.model.*;
 import java.io.File;
 import java.time.LocalDate;
@@ -250,12 +242,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
     defaultClient.setBasePath("https://api.whoisfreaks.com");
-    
-    // Configure API key authorization: ApiKeyAuth
-    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
-    ApiKeyAuth.setApiKey("YOUR API KEY");
-    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-    //ApiKeyAuth.setApiKeyPrefix("Token");
 
     DatabasesIpGeolocationApi apiInstance = new DatabasesIpGeolocationApi(defaultClient);
     try {
@@ -281,7 +267,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 

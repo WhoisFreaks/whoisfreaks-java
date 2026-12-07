@@ -257,7 +257,7 @@ public class DatabasesThreatFeedApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        String[] localVarAuthNames = new String[] {  };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -269,7 +269,7 @@ public class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the malware threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
      * @return File
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -287,7 +287,7 @@ public class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the malware threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
      * @return ApiResponse&lt;File&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -306,7 +306,7 @@ public class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the malware threat feed (CSV) (asynchronously)
-     * 
+     * Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -509,7 +509,7 @@ public class DatabasesThreatFeedApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        String[] localVarAuthNames = new String[] {  };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -521,7 +521,7 @@ public class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the phishing threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
      * @return File
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -539,7 +539,7 @@ public class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the phishing threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
      * @return ApiResponse&lt;File&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -558,7 +558,7 @@ public class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the phishing threat feed (CSV) (asynchronously)
-     * 
+     * Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -761,7 +761,7 @@ public class DatabasesThreatFeedApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        String[] localVarAuthNames = new String[] {  };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -773,7 +773,7 @@ public class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the spam threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
      * @return File
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -791,7 +791,7 @@ public class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the spam threat feed (CSV)
-     * 
+     * Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
      * @return ApiResponse&lt;File&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -810,7 +810,7 @@ public class DatabasesThreatFeedApi {
 
     /**
      * Download a sample of the spam threat feed (CSV) (asynchronously)
-     * 
+     * Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

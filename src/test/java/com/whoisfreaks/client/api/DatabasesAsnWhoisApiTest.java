@@ -51,7 +51,7 @@ public class DatabasesAsnWhoisApiTest {
     /**
      * ASN WHOIS Snapshot Status
      *
-     * ASN WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest ASN WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      *
      * @throws ApiException if the Api call fails
      */

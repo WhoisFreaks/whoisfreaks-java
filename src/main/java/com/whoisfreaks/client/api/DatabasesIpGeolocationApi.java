@@ -263,7 +263,7 @@ public class DatabasesIpGeolocationApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        String[] localVarAuthNames = new String[] {  };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -275,7 +275,7 @@ public class DatabasesIpGeolocationApi {
 
     /**
      * IP to City Snapshot Status
-     * IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return SnapshotStatus
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -293,7 +293,7 @@ public class DatabasesIpGeolocationApi {
 
     /**
      * IP to City Snapshot Status
-     * IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return ApiResponse&lt;SnapshotStatus&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -312,7 +312,7 @@ public class DatabasesIpGeolocationApi {
 
     /**
      * IP to City Snapshot Status (asynchronously)
-     * IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -519,7 +519,7 @@ public class DatabasesIpGeolocationApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        String[] localVarAuthNames = new String[] {  };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -531,7 +531,7 @@ public class DatabasesIpGeolocationApi {
 
     /**
      * IP to Country Snapshot Status
-     * IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return SnapshotStatus
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -549,7 +549,7 @@ public class DatabasesIpGeolocationApi {
 
     /**
      * IP to Country Snapshot Status
-     * IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return ApiResponse&lt;SnapshotStatus&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -568,7 +568,7 @@ public class DatabasesIpGeolocationApi {
 
     /**
      * IP to Country Snapshot Status (asynchronously)
-     * IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

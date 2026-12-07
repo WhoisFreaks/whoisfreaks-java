@@ -263,7 +263,7 @@ public class DatabasesIpSecurityApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        String[] localVarAuthNames = new String[] {  };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -275,7 +275,7 @@ public class DatabasesIpSecurityApi {
 
     /**
      * IP Security Snapshot Status
-     * IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return SnapshotStatus
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -293,7 +293,7 @@ public class DatabasesIpSecurityApi {
 
     /**
      * IP Security Snapshot Status
-     * IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @return ApiResponse&lt;SnapshotStatus&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -312,7 +312,7 @@ public class DatabasesIpSecurityApi {
 
     /**
      * IP Security Snapshot Status (asynchronously)
-     * IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

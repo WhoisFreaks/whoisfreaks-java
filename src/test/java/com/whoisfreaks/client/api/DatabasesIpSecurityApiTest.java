@@ -51,7 +51,7 @@ public class DatabasesIpSecurityApiTest {
     /**
      * IP Security Snapshot Status
      *
-     * IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+     * Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
      *
      * @throws ApiException if the Api call fails
      */
