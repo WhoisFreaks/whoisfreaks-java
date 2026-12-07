@@ -61,14 +61,14 @@ Maven:
 <dependency>
   <groupId>com.whoisfreaks</groupId>
   <artifactId>whoisfreaks</artifactId>
-  <version>0.25.1</version>
+  <version>0.26.0</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-implementation "com.whoisfreaks:whoisfreaks:0.25.1"
+implementation "com.whoisfreaks:whoisfreaks:0.26.0"
 ```
 
 ## Get an API key
@@ -155,7 +155,7 @@ WhoisHistoricalResponse history = whois.whoisHistory("whoisfreaks.com", "json");
 Find every domain registered with a keyword, such as a company name or registrant email, across 4.5B+ WHOIS records.
 
 ```java
-ReverseWhoisResponse matches = whois.whoisReverse("whoisfreaks", 1, "json");
+ReverseWhoisResponse matches = whois.whoisReverse("whoisfreaks", 1, "json", null, null, null, null, null);
 ```
 
 ## DNS lookup

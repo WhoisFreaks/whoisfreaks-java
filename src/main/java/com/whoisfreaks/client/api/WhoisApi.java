@@ -506,9 +506,14 @@ public class WhoisApi {
     }
     /**
      * Build call for whoisReverse
-     * @param keyword Keyword to search across WHOIS records (required)
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param page Page number (optional)
      * @param format  (optional)
+     * @param email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -519,7 +524,7 @@ public class WhoisApi {
         <tr><td> 200 </td><td> Reverse WHOIS results (paginated) </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call whoisReverseCall(String keyword, Integer page, String format, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call whoisReverseCall(String keyword, Integer page, String format, String email, String owner, String company, String mode, Boolean exact, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -556,6 +561,26 @@ public class WhoisApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
         }
 
+        if (email != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("email", email));
+        }
+
+        if (owner != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("owner", owner));
+        }
+
+        if (company != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("company", company));
+        }
+
+        if (mode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("mode", mode));
+        }
+
+        if (exact != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("exact", exact));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -576,22 +601,22 @@ public class WhoisApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call whoisReverseValidateBeforeCall(String keyword, Integer page, String format, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyword' is set
-        if (keyword == null) {
-            throw new ApiException("Missing the required parameter 'keyword' when calling whoisReverse(Async)");
-        }
-
-        return whoisReverseCall(keyword, page, format, _callback);
+    private okhttp3.Call whoisReverseValidateBeforeCall(String keyword, Integer page, String format, String email, String owner, String company, String mode, Boolean exact, final ApiCallback _callback) throws ApiException {
+        return whoisReverseCall(keyword, page, format, email, owner, company, mode, exact, _callback);
 
     }
 
     /**
-     * Reverse WHOIS lookup by keyword
-     * 
-     * @param keyword Keyword to search across WHOIS records (required)
+     * Reverse WHOIS lookup by keyword, email, owner or company
+     * Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param page Page number (optional)
      * @param format  (optional)
+     * @param email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @return ReverseWhoisResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -601,17 +626,22 @@ public class WhoisApi {
         <tr><td> 200 </td><td> Reverse WHOIS results (paginated) </td><td>  -  </td></tr>
      </table>
      */
-    public ReverseWhoisResponse whoisReverse(String keyword, Integer page, String format) throws ApiException {
-        ApiResponse<ReverseWhoisResponse> localVarResp = whoisReverseWithHttpInfo(keyword, page, format);
+    public ReverseWhoisResponse whoisReverse(String keyword, Integer page, String format, String email, String owner, String company, String mode, Boolean exact) throws ApiException {
+        ApiResponse<ReverseWhoisResponse> localVarResp = whoisReverseWithHttpInfo(keyword, page, format, email, owner, company, mode, exact);
         return localVarResp.getData();
     }
 
     /**
-     * Reverse WHOIS lookup by keyword
-     * 
-     * @param keyword Keyword to search across WHOIS records (required)
+     * Reverse WHOIS lookup by keyword, email, owner or company
+     * Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param page Page number (optional)
      * @param format  (optional)
+     * @param email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @return ApiResponse&lt;ReverseWhoisResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -621,18 +651,23 @@ public class WhoisApi {
         <tr><td> 200 </td><td> Reverse WHOIS results (paginated) </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ReverseWhoisResponse> whoisReverseWithHttpInfo(String keyword, Integer page, String format) throws ApiException {
-        okhttp3.Call localVarCall = whoisReverseValidateBeforeCall(keyword, page, format, null);
+    public ApiResponse<ReverseWhoisResponse> whoisReverseWithHttpInfo(String keyword, Integer page, String format, String email, String owner, String company, String mode, Boolean exact) throws ApiException {
+        okhttp3.Call localVarCall = whoisReverseValidateBeforeCall(keyword, page, format, email, owner, company, mode, exact, null);
         Type localVarReturnType = new TypeToken<ReverseWhoisResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Reverse WHOIS lookup by keyword (asynchronously)
-     * 
-     * @param keyword Keyword to search across WHOIS records (required)
+     * Reverse WHOIS lookup by keyword, email, owner or company (asynchronously)
+     * Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
      * @param page Page number (optional)
      * @param format  (optional)
+     * @param email Email address in the WHOIS record, matched exactly or as a regex. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -643,9 +678,9 @@ public class WhoisApi {
         <tr><td> 200 </td><td> Reverse WHOIS results (paginated) </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call whoisReverseAsync(String keyword, Integer page, String format, final ApiCallback<ReverseWhoisResponse> _callback) throws ApiException {
+    public okhttp3.Call whoisReverseAsync(String keyword, Integer page, String format, String email, String owner, String company, String mode, Boolean exact, final ApiCallback<ReverseWhoisResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = whoisReverseValidateBeforeCall(keyword, page, format, _callback);
+        okhttp3.Call localVarCall = whoisReverseValidateBeforeCall(keyword, page, format, email, owner, company, mode, exact, _callback);
         Type localVarReturnType = new TypeToken<ReverseWhoisResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

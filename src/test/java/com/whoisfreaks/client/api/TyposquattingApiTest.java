@@ -15,6 +15,7 @@ package com.whoisfreaks.client.api;
 
 import com.whoisfreaks.client.ApiException;
 import com.whoisfreaks.client.model.ErrorResponse;
+import com.whoisfreaks.client.model.TyposquatSubdomainsResponse;
 import com.whoisfreaks.client.model.TyposquattingResponse;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -31,6 +32,23 @@ import java.util.Map;
 public class TyposquattingApiTest {
 
     private final TyposquattingApi api = new TyposquattingApi();
+
+    /**
+     * Subdomain Typosquatting Lookup
+     *
+     * Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void subdomainTyposquattingTest() throws ApiException {
+        String keyword = null;
+        String pattern = null;
+        String pageToken = null;
+        Integer fetchSize = null;
+        TyposquatSubdomainsResponse response = api.subdomainTyposquatting(keyword, pattern, pageToken, fetchSize);
+        // TODO: test validations
+    }
 
     /**
      * Typosquatting Lookup

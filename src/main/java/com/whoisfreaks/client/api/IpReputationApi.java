@@ -28,6 +28,7 @@ import java.io.IOException;
 
 
 import com.whoisfreaks.client.model.BulkGeolocationRequest;
+import com.whoisfreaks.client.model.BulkIpReputationV2Request;
 import com.whoisfreaks.client.model.ErrorResponse;
 import com.whoisfreaks.client.model.IpReputationResponse;
 
@@ -206,6 +207,137 @@ public class IpReputationApi {
         return localVarCall;
     }
     /**
+     * Build call for bulkIpReputationV2
+     * @param bulkIpReputationV2Request  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call bulkIpReputationV2Call(BulkIpReputationV2Request bulkIpReputationV2Request, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = bulkIpReputationV2Request;
+
+        // create path and map variables
+        String localVarPath = "/v2.0/security";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call bulkIpReputationV2ValidateBeforeCall(BulkIpReputationV2Request bulkIpReputationV2Request, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'bulkIpReputationV2Request' is set
+        if (bulkIpReputationV2Request == null) {
+            throw new ApiException("Missing the required parameter 'bulkIpReputationV2Request' when calling bulkIpReputationV2(Async)");
+        }
+
+        return bulkIpReputationV2Call(bulkIpReputationV2Request, _callback);
+
+    }
+
+    /**
+     * Bulk IP Reputation (v2.0)
+     * Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+     * @param bulkIpReputationV2Request  (required)
+     * @return List&lt;IpReputationResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<IpReputationResponse> bulkIpReputationV2(BulkIpReputationV2Request bulkIpReputationV2Request) throws ApiException {
+        ApiResponse<List<IpReputationResponse>> localVarResp = bulkIpReputationV2WithHttpInfo(bulkIpReputationV2Request);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Bulk IP Reputation (v2.0)
+     * Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+     * @param bulkIpReputationV2Request  (required)
+     * @return ApiResponse&lt;List&lt;IpReputationResponse&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<IpReputationResponse>> bulkIpReputationV2WithHttpInfo(BulkIpReputationV2Request bulkIpReputationV2Request) throws ApiException {
+        okhttp3.Call localVarCall = bulkIpReputationV2ValidateBeforeCall(bulkIpReputationV2Request, null);
+        Type localVarReturnType = new TypeToken<List<IpReputationResponse>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Bulk IP Reputation (v2.0) (asynchronously)
+     * Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+     * @param bulkIpReputationV2Request  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call bulkIpReputationV2Async(BulkIpReputationV2Request bulkIpReputationV2Request, final ApiCallback<List<IpReputationResponse>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = bulkIpReputationV2ValidateBeforeCall(bulkIpReputationV2Request, _callback);
+        Type localVarReturnType = new TypeToken<List<IpReputationResponse>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for ipReputation
      * @param ip  (required)
      * @param _callback Callback for upload/download progress
@@ -335,6 +467,140 @@ public class IpReputationApi {
     public okhttp3.Call ipReputationAsync(String ip, final ApiCallback<IpReputationResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = ipReputationValidateBeforeCall(ip, _callback);
+        Type localVarReturnType = new TypeToken<IpReputationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for ipReputationV2
+     * @param ip IP address to look up. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call ipReputationV2Call(String ip, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v2.0/security";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (ip != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("ip", ip));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call ipReputationV2ValidateBeforeCall(String ip, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ip' is set
+        if (ip == null) {
+            throw new ApiException("Missing the required parameter 'ip' when calling ipReputationV2(Async)");
+        }
+
+        return ipReputationV2Call(ip, _callback);
+
+    }
+
+    /**
+     * IP Reputation Lookup (v2.0)
+     * Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+     * @param ip IP address to look up. (required)
+     * @return IpReputationResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public IpReputationResponse ipReputationV2(String ip) throws ApiException {
+        ApiResponse<IpReputationResponse> localVarResp = ipReputationV2WithHttpInfo(ip);
+        return localVarResp.getData();
+    }
+
+    /**
+     * IP Reputation Lookup (v2.0)
+     * Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+     * @param ip IP address to look up. (required)
+     * @return ApiResponse&lt;IpReputationResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<IpReputationResponse> ipReputationV2WithHttpInfo(String ip) throws ApiException {
+        okhttp3.Call localVarCall = ipReputationV2ValidateBeforeCall(ip, null);
+        Type localVarReturnType = new TypeToken<IpReputationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * IP Reputation Lookup (v2.0) (asynchronously)
+     * Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+     * @param ip IP address to look up. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call ipReputationV2Async(String ip, final ApiCallback<IpReputationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = ipReputationV2ValidateBeforeCall(ip, _callback);
         Type localVarReturnType = new TypeToken<IpReputationResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

@@ -32,7 +32,10 @@ import com.whoisfreaks.client.model.DnsBulkRequest;
 import com.whoisfreaks.client.model.DnsResponse;
 import com.whoisfreaks.client.model.ErrorResponse;
 import com.whoisfreaks.client.model.HistoricalDnsResponse;
+import com.whoisfreaks.client.model.HistoricalDnsResponseV22;
 import com.whoisfreaks.client.model.ReverseDnsResponse;
+import com.whoisfreaks.client.model.ReverseDnsResponseV22;
+import com.whoisfreaks.client.model.ReverseDnsResponseV23;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -393,6 +396,368 @@ public class DnsApi {
         return localVarCall;
     }
     /**
+     * Build call for dnsHistoricalV22
+     * @param domainName Domain to look up. (required)
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dnsHistoricalV22Call(String domainName, String type, Integer page, String sort, String sortBy, String format, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v2.2/dns/historical";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (domainName != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("domainName", domainName));
+        }
+
+        if (type != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("type", type));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (sort != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sort", sort));
+        }
+
+        if (sortBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortBy", sortBy));
+        }
+
+        if (format != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dnsHistoricalV22ValidateBeforeCall(String domainName, String type, Integer page, String sort, String sortBy, String format, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'domainName' is set
+        if (domainName == null) {
+            throw new ApiException("Missing the required parameter 'domainName' when calling dnsHistoricalV22(Async)");
+        }
+
+        // verify the required parameter 'type' is set
+        if (type == null) {
+            throw new ApiException("Missing the required parameter 'type' when calling dnsHistoricalV22(Async)");
+        }
+
+        return dnsHistoricalV22Call(domainName, type, page, sort, sortBy, format, _callback);
+
+    }
+
+    /**
+     * Historical DNS Lookup (v2.2)
+     * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up. (required)
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return HistoricalDnsResponseV22
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public HistoricalDnsResponseV22 dnsHistoricalV22(String domainName, String type, Integer page, String sort, String sortBy, String format) throws ApiException {
+        ApiResponse<HistoricalDnsResponseV22> localVarResp = dnsHistoricalV22WithHttpInfo(domainName, type, page, sort, sortBy, format);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Historical DNS Lookup (v2.2)
+     * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up. (required)
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ApiResponse&lt;HistoricalDnsResponseV22&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<HistoricalDnsResponseV22> dnsHistoricalV22WithHttpInfo(String domainName, String type, Integer page, String sort, String sortBy, String format) throws ApiException {
+        okhttp3.Call localVarCall = dnsHistoricalV22ValidateBeforeCall(domainName, type, page, sort, sortBy, format, null);
+        Type localVarReturnType = new TypeToken<HistoricalDnsResponseV22>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Historical DNS Lookup (v2.2) (asynchronously)
+     * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up. (required)
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dnsHistoricalV22Async(String domainName, String type, Integer page, String sort, String sortBy, String format, final ApiCallback<HistoricalDnsResponseV22> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dnsHistoricalV22ValidateBeforeCall(domainName, type, page, sort, sortBy, format, _callback);
+        Type localVarReturnType = new TypeToken<HistoricalDnsResponseV22>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for dnsHistoricalV23
+     * @param domainName Domain to look up. (required)
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 408 </td><td> The query ran past the server time limit and was cancelled </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dnsHistoricalV23Call(String domainName, String type, Integer page, String sort, String sortBy, String format, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v2.3/dns/historical";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (domainName != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("domainName", domainName));
+        }
+
+        if (type != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("type", type));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (sort != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sort", sort));
+        }
+
+        if (sortBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortBy", sortBy));
+        }
+
+        if (format != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dnsHistoricalV23ValidateBeforeCall(String domainName, String type, Integer page, String sort, String sortBy, String format, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'domainName' is set
+        if (domainName == null) {
+            throw new ApiException("Missing the required parameter 'domainName' when calling dnsHistoricalV23(Async)");
+        }
+
+        // verify the required parameter 'type' is set
+        if (type == null) {
+            throw new ApiException("Missing the required parameter 'type' when calling dnsHistoricalV23(Async)");
+        }
+
+        return dnsHistoricalV23Call(domainName, type, page, sort, sortBy, format, _callback);
+
+    }
+
+    /**
+     * Historical DNS Lookup (v2.3)
+     * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up. (required)
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return HistoricalDnsResponseV22
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 408 </td><td> The query ran past the server time limit and was cancelled </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public HistoricalDnsResponseV22 dnsHistoricalV23(String domainName, String type, Integer page, String sort, String sortBy, String format) throws ApiException {
+        ApiResponse<HistoricalDnsResponseV22> localVarResp = dnsHistoricalV23WithHttpInfo(domainName, type, page, sort, sortBy, format);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Historical DNS Lookup (v2.3)
+     * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up. (required)
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ApiResponse&lt;HistoricalDnsResponseV22&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 408 </td><td> The query ran past the server time limit and was cancelled </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<HistoricalDnsResponseV22> dnsHistoricalV23WithHttpInfo(String domainName, String type, Integer page, String sort, String sortBy, String format) throws ApiException {
+        okhttp3.Call localVarCall = dnsHistoricalV23ValidateBeforeCall(domainName, type, page, sort, sortBy, format, null);
+        Type localVarReturnType = new TypeToken<HistoricalDnsResponseV22>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Historical DNS Lookup (v2.3) (asynchronously)
+     * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+     * @param domainName Domain to look up. (required)
+     * @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 408 </td><td> The query ran past the server time limit and was cancelled </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dnsHistoricalV23Async(String domainName, String type, Integer page, String sort, String sortBy, String format, final ApiCallback<HistoricalDnsResponseV22> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dnsHistoricalV23ValidateBeforeCall(domainName, type, page, sort, sortBy, format, _callback);
+        Type localVarReturnType = new TypeToken<HistoricalDnsResponseV22>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for dnsLive
      * @param type all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME (required)
      * @param domainName  (optional)
@@ -558,9 +923,10 @@ public class DnsApi {
      * Build call for dnsReverse
      * @param value IP, CIDR, or record value (required)
      * @param type  (required)
-     * @param exact  (optional, default to true)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page  (optional, default to 1)
      * @param format  (optional, default to json)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -572,7 +938,7 @@ public class DnsApi {
         <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call dnsReverseCall(String value, String type, Boolean exact, Integer page, String format, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call dnsReverseCall(String value, String type, Boolean exact, Integer page, String format, String sort, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -617,6 +983,10 @@ public class DnsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
         }
 
+        if (sort != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sort", sort));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -637,7 +1007,7 @@ public class DnsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call dnsReverseValidateBeforeCall(String value, String type, Boolean exact, Integer page, String format, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call dnsReverseValidateBeforeCall(String value, String type, Boolean exact, Integer page, String format, String sort, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'value' is set
         if (value == null) {
             throw new ApiException("Missing the required parameter 'value' when calling dnsReverse(Async)");
@@ -648,7 +1018,7 @@ public class DnsApi {
             throw new ApiException("Missing the required parameter 'type' when calling dnsReverse(Async)");
         }
 
-        return dnsReverseCall(value, type, exact, page, format, _callback);
+        return dnsReverseCall(value, type, exact, page, format, sort, _callback);
 
     }
 
@@ -657,9 +1027,10 @@ public class DnsApi {
      * Search domains by IP or DNS value. 5 credits per page.
      * @param value IP, CIDR, or record value (required)
      * @param type  (required)
-     * @param exact  (optional, default to true)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page  (optional, default to 1)
      * @param format  (optional, default to json)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @return ReverseDnsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -670,8 +1041,8 @@ public class DnsApi {
         <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
      </table>
      */
-    public ReverseDnsResponse dnsReverse(String value, String type, Boolean exact, Integer page, String format) throws ApiException {
-        ApiResponse<ReverseDnsResponse> localVarResp = dnsReverseWithHttpInfo(value, type, exact, page, format);
+    public ReverseDnsResponse dnsReverse(String value, String type, Boolean exact, Integer page, String format, String sort) throws ApiException {
+        ApiResponse<ReverseDnsResponse> localVarResp = dnsReverseWithHttpInfo(value, type, exact, page, format, sort);
         return localVarResp.getData();
     }
 
@@ -680,9 +1051,10 @@ public class DnsApi {
      * Search domains by IP or DNS value. 5 credits per page.
      * @param value IP, CIDR, or record value (required)
      * @param type  (required)
-     * @param exact  (optional, default to true)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page  (optional, default to 1)
      * @param format  (optional, default to json)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
      * @return ApiResponse&lt;ReverseDnsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -693,8 +1065,8 @@ public class DnsApi {
         <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ReverseDnsResponse> dnsReverseWithHttpInfo(String value, String type, Boolean exact, Integer page, String format) throws ApiException {
-        okhttp3.Call localVarCall = dnsReverseValidateBeforeCall(value, type, exact, page, format, null);
+    public ApiResponse<ReverseDnsResponse> dnsReverseWithHttpInfo(String value, String type, Boolean exact, Integer page, String format, String sort) throws ApiException {
+        okhttp3.Call localVarCall = dnsReverseValidateBeforeCall(value, type, exact, page, format, sort, null);
         Type localVarReturnType = new TypeToken<ReverseDnsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -704,8 +1076,196 @@ public class DnsApi {
      * Search domains by IP or DNS value. 5 credits per page.
      * @param value IP, CIDR, or record value (required)
      * @param type  (required)
-     * @param exact  (optional, default to true)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
      * @param page  (optional, default to 1)
+     * @param format  (optional, default to json)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dnsReverseAsync(String value, String type, Boolean exact, Integer page, String format, String sort, final ApiCallback<ReverseDnsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dnsReverseValidateBeforeCall(value, type, exact, page, format, sort, _callback);
+        Type localVarReturnType = new TypeToken<ReverseDnsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for dnsReverseV22
+     * @param value IP, CIDR, or record value (required)
+     * @param type DNS record type to search by. (required)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dnsReverseV22Call(String value, String type, Boolean exact, Integer page, String sort, String sortBy, String format, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v2.2/dns/reverse";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (value != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("value", value));
+        }
+
+        if (type != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("type", type));
+        }
+
+        if (exact != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("exact", exact));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (sort != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sort", sort));
+        }
+
+        if (sortBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortBy", sortBy));
+        }
+
+        if (format != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dnsReverseV22ValidateBeforeCall(String value, String type, Boolean exact, Integer page, String sort, String sortBy, String format, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'value' is set
+        if (value == null) {
+            throw new ApiException("Missing the required parameter 'value' when calling dnsReverseV22(Async)");
+        }
+
+        // verify the required parameter 'type' is set
+        if (type == null) {
+            throw new ApiException("Missing the required parameter 'type' when calling dnsReverseV22(Async)");
+        }
+
+        return dnsReverseV22Call(value, type, exact, page, sort, sortBy, format, _callback);
+
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.2)
+     * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+     * @param value IP, CIDR, or record value (required)
+     * @param type DNS record type to search by. (required)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ReverseDnsResponseV22
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ReverseDnsResponseV22 dnsReverseV22(String value, String type, Boolean exact, Integer page, String sort, String sortBy, String format) throws ApiException {
+        ApiResponse<ReverseDnsResponseV22> localVarResp = dnsReverseV22WithHttpInfo(value, type, exact, page, sort, sortBy, format);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.2)
+     * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+     * @param value IP, CIDR, or record value (required)
+     * @param type DNS record type to search by. (required)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ApiResponse&lt;ReverseDnsResponseV22&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ReverseDnsResponseV22> dnsReverseV22WithHttpInfo(String value, String type, Boolean exact, Integer page, String sort, String sortBy, String format) throws ApiException {
+        okhttp3.Call localVarCall = dnsReverseV22ValidateBeforeCall(value, type, exact, page, sort, sortBy, format, null);
+        Type localVarReturnType = new TypeToken<ReverseDnsResponseV22>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.2) (asynchronously)
+     * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+     * @param value IP, CIDR, or record value (required)
+     * @param type DNS record type to search by. (required)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
      * @param format  (optional, default to json)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -718,10 +1278,201 @@ public class DnsApi {
         <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call dnsReverseAsync(String value, String type, Boolean exact, Integer page, String format, final ApiCallback<ReverseDnsResponse> _callback) throws ApiException {
+    public okhttp3.Call dnsReverseV22Async(String value, String type, Boolean exact, Integer page, String sort, String sortBy, String format, final ApiCallback<ReverseDnsResponseV22> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = dnsReverseValidateBeforeCall(value, type, exact, page, format, _callback);
-        Type localVarReturnType = new TypeToken<ReverseDnsResponse>(){}.getType();
+        okhttp3.Call localVarCall = dnsReverseV22ValidateBeforeCall(value, type, exact, page, sort, sortBy, format, _callback);
+        Type localVarReturnType = new TypeToken<ReverseDnsResponseV22>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for dnsReverseV23
+     * @param value IP, CIDR, or record value (required)
+     * @param type DNS record type to search by. (required)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 408 </td><td> The query ran past the server time limit and was cancelled </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dnsReverseV23Call(String value, String type, Boolean exact, Integer page, String sort, String sortBy, String format, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v2.3/dns/reverse";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (value != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("value", value));
+        }
+
+        if (type != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("type", type));
+        }
+
+        if (exact != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("exact", exact));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (sort != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sort", sort));
+        }
+
+        if (sortBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortBy", sortBy));
+        }
+
+        if (format != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dnsReverseV23ValidateBeforeCall(String value, String type, Boolean exact, Integer page, String sort, String sortBy, String format, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'value' is set
+        if (value == null) {
+            throw new ApiException("Missing the required parameter 'value' when calling dnsReverseV23(Async)");
+        }
+
+        // verify the required parameter 'type' is set
+        if (type == null) {
+            throw new ApiException("Missing the required parameter 'type' when calling dnsReverseV23(Async)");
+        }
+
+        return dnsReverseV23Call(value, type, exact, page, sort, sortBy, format, _callback);
+
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.3)
+     * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+     * @param value IP, CIDR, or record value (required)
+     * @param type DNS record type to search by. (required)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ReverseDnsResponseV23
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 408 </td><td> The query ran past the server time limit and was cancelled </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ReverseDnsResponseV23 dnsReverseV23(String value, String type, Boolean exact, Integer page, String sort, String sortBy, String format) throws ApiException {
+        ApiResponse<ReverseDnsResponseV23> localVarResp = dnsReverseV23WithHttpInfo(value, type, exact, page, sort, sortBy, format);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.3)
+     * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+     * @param value IP, CIDR, or record value (required)
+     * @param type DNS record type to search by. (required)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @return ApiResponse&lt;ReverseDnsResponseV23&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 408 </td><td> The query ran past the server time limit and was cancelled </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ReverseDnsResponseV23> dnsReverseV23WithHttpInfo(String value, String type, Boolean exact, Integer page, String sort, String sortBy, String format) throws ApiException {
+        okhttp3.Call localVarCall = dnsReverseV23ValidateBeforeCall(value, type, exact, page, sort, sortBy, format, null);
+        Type localVarReturnType = new TypeToken<ReverseDnsResponseV23>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.3) (asynchronously)
+     * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+     * @param value IP, CIDR, or record value (required)
+     * @param type DNS record type to search by. (required)
+     * @param exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (optional, default to false)
+     * @param page Page of results to return. Defaults to 1. (optional, default to 1)
+     * @param sort Sort direction. Omit to leave the results unsorted. (optional)
+     * @param sortBy Field to sort on. Only applies when sort is given. (optional, default to lastSeen)
+     * @param format  (optional, default to json)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+        <tr><td> 408 </td><td> The query ran past the server time limit and was cancelled </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dnsReverseV23Async(String value, String type, Boolean exact, Integer page, String sort, String sortBy, String format, final ApiCallback<ReverseDnsResponseV23> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dnsReverseV23ValidateBeforeCall(value, type, exact, page, sort, sortBy, format, _callback);
+        Type localVarReturnType = new TypeToken<ReverseDnsResponseV23>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

@@ -19,7 +19,10 @@ import com.whoisfreaks.client.model.DnsBulkRequest;
 import com.whoisfreaks.client.model.DnsResponse;
 import com.whoisfreaks.client.model.ErrorResponse;
 import com.whoisfreaks.client.model.HistoricalDnsResponse;
+import com.whoisfreaks.client.model.HistoricalDnsResponseV22;
 import com.whoisfreaks.client.model.ReverseDnsResponse;
+import com.whoisfreaks.client.model.ReverseDnsResponseV22;
+import com.whoisfreaks.client.model.ReverseDnsResponseV23;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -70,6 +73,44 @@ public class DnsApiTest {
     }
 
     /**
+     * Historical DNS Lookup (v2.2)
+     *
+     * Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void dnsHistoricalV22Test() throws ApiException {
+        String domainName = null;
+        String type = null;
+        Integer page = null;
+        String sort = null;
+        String sortBy = null;
+        String format = null;
+        HistoricalDnsResponseV22 response = api.dnsHistoricalV22(domainName, type, page, sort, sortBy, format);
+        // TODO: test validations
+    }
+
+    /**
+     * Historical DNS Lookup (v2.3)
+     *
+     * Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void dnsHistoricalV23Test() throws ApiException {
+        String domainName = null;
+        String type = null;
+        Integer page = null;
+        String sort = null;
+        String sortBy = null;
+        String format = null;
+        HistoricalDnsResponseV22 response = api.dnsHistoricalV23(domainName, type, page, sort, sortBy, format);
+        // TODO: test validations
+    }
+
+    /**
      * Live DNS Lookup
      *
      * Real-time DNS record lookup. 1 credit per query.
@@ -100,7 +141,48 @@ public class DnsApiTest {
         Boolean exact = null;
         Integer page = null;
         String format = null;
-        ReverseDnsResponse response = api.dnsReverse(value, type, exact, page, format);
+        String sort = null;
+        ReverseDnsResponse response = api.dnsReverse(value, type, exact, page, format, sort);
+        // TODO: test validations
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.2)
+     *
+     * Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void dnsReverseV22Test() throws ApiException {
+        String value = null;
+        String type = null;
+        Boolean exact = null;
+        Integer page = null;
+        String sort = null;
+        String sortBy = null;
+        String format = null;
+        ReverseDnsResponseV22 response = api.dnsReverseV22(value, type, exact, page, sort, sortBy, format);
+        // TODO: test validations
+    }
+
+    /**
+     * Reverse DNS Lookup (v2.3)
+     *
+     * Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void dnsReverseV23Test() throws ApiException {
+        String value = null;
+        String type = null;
+        Boolean exact = null;
+        Integer page = null;
+        String sort = null;
+        String sortBy = null;
+        String format = null;
+        ReverseDnsResponseV23 response = api.dnsReverseV23(value, type, exact, page, sort, sortBy, format);
         // TODO: test validations
     }
 

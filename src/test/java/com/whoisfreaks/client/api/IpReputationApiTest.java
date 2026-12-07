@@ -15,6 +15,7 @@ package com.whoisfreaks.client.api;
 
 import com.whoisfreaks.client.ApiException;
 import com.whoisfreaks.client.model.BulkGeolocationRequest;
+import com.whoisfreaks.client.model.BulkIpReputationV2Request;
 import com.whoisfreaks.client.model.ErrorResponse;
 import com.whoisfreaks.client.model.IpReputationResponse;
 import org.junit.jupiter.api.Disabled;
@@ -48,6 +49,20 @@ public class IpReputationApiTest {
     }
 
     /**
+     * Bulk IP Reputation (v2.0)
+     *
+     * Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void bulkIpReputationV2Test() throws ApiException {
+        BulkIpReputationV2Request bulkIpReputationV2Request = null;
+        List<IpReputationResponse> response = api.bulkIpReputationV2(bulkIpReputationV2Request);
+        // TODO: test validations
+    }
+
+    /**
      * IP Reputation Lookup
      *
      * Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
@@ -58,6 +73,20 @@ public class IpReputationApiTest {
     public void ipReputationTest() throws ApiException {
         String ip = null;
         IpReputationResponse response = api.ipReputation(ip);
+        // TODO: test validations
+    }
+
+    /**
+     * IP Reputation Lookup (v2.0)
+     *
+     * Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void ipReputationV2Test() throws ApiException {
+        String ip = null;
+        IpReputationResponse response = api.ipReputationV2(ip);
         // TODO: test validations
     }
 

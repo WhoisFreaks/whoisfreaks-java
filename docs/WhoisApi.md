@@ -7,7 +7,7 @@ All URIs are relative to *https://api.whoisfreaks.com*
 | [**bulkWhois**](WhoisApi.md#bulkWhois) | **POST** /v2.0/bulkwhois/live | Bulk WHOIS Lookup |
 | [**whoisHistory**](WhoisApi.md#whoisHistory) | **GET** /v2.0/whois/history | Historical WHOIS records for a domain |
 | [**whoisLive**](WhoisApi.md#whoisLive) | **GET** /v2.0/whois/live | Live WHOIS Lookup |
-| [**whoisReverse**](WhoisApi.md#whoisReverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword |
+| [**whoisReverse**](WhoisApi.md#whoisReverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword, email, owner or company |
 
 
 <a id="bulkWhois"></a>
@@ -238,9 +238,11 @@ public class Example {
 
 <a id="whoisReverse"></a>
 # **whoisReverse**
-> ReverseWhoisResponse whoisReverse(keyword, page, format)
+> ReverseWhoisResponse whoisReverse(keyword, page, format, email, owner, company, mode, exact)
 
-Reverse WHOIS lookup by keyword
+Reverse WHOIS lookup by keyword, email, owner or company
+
+Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
 
 ### Example
 ```java
@@ -267,11 +269,16 @@ public class Example {
     //ApiKeyAuth.setApiKeyPrefix("Token");
 
     WhoisApi apiInstance = new WhoisApi(defaultClient);
-    String keyword = "whoisfreaks"; // String | Keyword to search across WHOIS records
+    String keyword = "whoisfreaks"; // String | Domain keyword to search for. Matches every domain that contains it unless exact is true.
     Integer page = 1; // Integer | Page number
     String format = "json"; // String | 
+    String email = "email_example"; // String | Email address in the WHOIS record, matched exactly or as a regex.
+    String owner = "owner_example"; // String | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+    String company = "company_example"; // String | Company name in the WHOIS record. Matched as a phrase unless exact is true.
+    String mode = "default"; // String | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.
+    Boolean exact = false; // Boolean | Set true to match keyword, owner or company exactly. Defaults to false.
     try {
-      ReverseWhoisResponse result = apiInstance.whoisReverse(keyword, page, format);
+      ReverseWhoisResponse result = apiInstance.whoisReverse(keyword, page, format, email, owner, company, mode, exact);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WhoisApi#whoisReverse");
@@ -288,9 +295,14 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **keyword** | **String**| Keyword to search across WHOIS records | |
+| **keyword** | **String**| Domain keyword to search for. Matches every domain that contains it unless exact is true. | [optional] |
 | **page** | **Integer**| Page number | [optional] |
 | **format** | **String**|  | [optional] [enum: json, xml] |
+| **email** | **String**| Email address in the WHOIS record, matched exactly or as a regex. | [optional] |
+| **owner** | **String**| Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. | [optional] |
+| **company** | **String**| Company name in the WHOIS record. Matched as a phrase unless exact is true. | [optional] |
+| **mode** | **String**| default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. | [optional] [default to default] [enum: default, mini] |
+| **exact** | **Boolean**| Set true to match keyword, owner or company exactly. Defaults to false. | [optional] [default to false] |
 
 ### Return type
 

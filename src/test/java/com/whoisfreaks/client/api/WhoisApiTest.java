@@ -82,7 +82,9 @@ public class WhoisApiTest {
     }
 
     /**
-     * Reverse WHOIS lookup by keyword
+     * Reverse WHOIS lookup by keyword, email, owner or company
+     *
+     * Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
      *
      * @throws ApiException if the Api call fails
      */
@@ -91,7 +93,12 @@ public class WhoisApiTest {
         String keyword = null;
         Integer page = null;
         String format = null;
-        ReverseWhoisResponse response = api.whoisReverse(keyword, page, format);
+        String email = null;
+        String owner = null;
+        String company = null;
+        String mode = null;
+        Boolean exact = null;
+        ReverseWhoisResponse response = api.whoisReverse(keyword, page, format, email, owner, company, mode, exact);
         // TODO: test validations
     }
 
