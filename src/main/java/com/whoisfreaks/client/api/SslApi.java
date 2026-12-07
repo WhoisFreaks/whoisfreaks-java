@@ -29,6 +29,7 @@ import java.io.IOException;
 
 import com.whoisfreaks.client.model.ErrorResponse;
 import com.whoisfreaks.client.model.SslResponse;
+import com.whoisfreaks.client.model.SslResponseV2;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -228,6 +229,164 @@ public class SslApi {
 
         okhttp3.Call localVarCall = sslLookupValidateBeforeCall(domainName, chain, sslRaw, format, _callback);
         Type localVarReturnType = new TypeToken<SslResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for sslLookupV2
+     * @param domainName Domain to fetch the certificates for (required)
+     * @param chain Set true to include the full certificate chain, up to the root. (optional, default to false)
+     * @param sslRaw Set true to include the raw PEM text of the certificates. (optional, default to false)
+     * @param format  (optional, default to json)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> SNI and non-SNI SSL certificates </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call sslLookupV2Call(String domainName, Boolean chain, Boolean sslRaw, String format, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v2.0/ssl/live";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (domainName != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("domainName", domainName));
+        }
+
+        if (chain != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("chain", chain));
+        }
+
+        if (sslRaw != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sslRaw", sslRaw));
+        }
+
+        if (format != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call sslLookupV2ValidateBeforeCall(String domainName, Boolean chain, Boolean sslRaw, String format, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'domainName' is set
+        if (domainName == null) {
+            throw new ApiException("Missing the required parameter 'domainName' when calling sslLookupV2(Async)");
+        }
+
+        return sslLookupV2Call(domainName, chain, sslRaw, format, _callback);
+
+    }
+
+    /**
+     * SSL certificate lookup (v2.0)
+     * Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+     * @param domainName Domain to fetch the certificates for (required)
+     * @param chain Set true to include the full certificate chain, up to the root. (optional, default to false)
+     * @param sslRaw Set true to include the raw PEM text of the certificates. (optional, default to false)
+     * @param format  (optional, default to json)
+     * @return SslResponseV2
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> SNI and non-SNI SSL certificates </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public SslResponseV2 sslLookupV2(String domainName, Boolean chain, Boolean sslRaw, String format) throws ApiException {
+        ApiResponse<SslResponseV2> localVarResp = sslLookupV2WithHttpInfo(domainName, chain, sslRaw, format);
+        return localVarResp.getData();
+    }
+
+    /**
+     * SSL certificate lookup (v2.0)
+     * Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+     * @param domainName Domain to fetch the certificates for (required)
+     * @param chain Set true to include the full certificate chain, up to the root. (optional, default to false)
+     * @param sslRaw Set true to include the raw PEM text of the certificates. (optional, default to false)
+     * @param format  (optional, default to json)
+     * @return ApiResponse&lt;SslResponseV2&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> SNI and non-SNI SSL certificates </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<SslResponseV2> sslLookupV2WithHttpInfo(String domainName, Boolean chain, Boolean sslRaw, String format) throws ApiException {
+        okhttp3.Call localVarCall = sslLookupV2ValidateBeforeCall(domainName, chain, sslRaw, format, null);
+        Type localVarReturnType = new TypeToken<SslResponseV2>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * SSL certificate lookup (v2.0) (asynchronously)
+     * Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+     * @param domainName Domain to fetch the certificates for (required)
+     * @param chain Set true to include the full certificate chain, up to the root. (optional, default to false)
+     * @param sslRaw Set true to include the raw PEM text of the certificates. (optional, default to false)
+     * @param format  (optional, default to json)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> SNI and non-SNI SSL certificates </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call sslLookupV2Async(String domainName, Boolean chain, Boolean sslRaw, String format, final ApiCallback<SslResponseV2> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = sslLookupV2ValidateBeforeCall(domainName, chain, sslRaw, format, _callback);
+        Type localVarReturnType = new TypeToken<SslResponseV2>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

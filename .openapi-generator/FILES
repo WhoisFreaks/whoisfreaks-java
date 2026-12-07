@@ -25,6 +25,7 @@ docs/BulkWhoisResponse.md
 docs/ContactDetail.md
 docs/ContactDetailsApi.md
 docs/ContactDetailsResponse.md
+docs/ContactV3.md
 docs/CountryMetadata.md
 docs/Currency.md
 docs/DatabaseFileStatus.md
@@ -55,6 +56,7 @@ docs/DomainReputationApi.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
 docs/EligibilityInfo.md
+docs/EligibilityInfoV3.md
 docs/ErrorResponse.md
 docs/EvidenceSummary.md
 docs/GeoAsn.md
@@ -78,6 +80,7 @@ docs/NewlyStatus.md
 docs/PersonalInformation.md
 docs/PivotMatch.md
 docs/RegistrarInformation.md
+docs/RegistrarInformationV3.md
 docs/RegistryData.md
 docs/RelatedIoc.md
 docs/ReputationIndicators.md
@@ -85,10 +88,13 @@ docs/ReputationIntelligence.md
 docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
+docs/ResellerContactV3.md
 docs/ReverseDnsResponse.md
 docs/ReverseDnsResponseV22.md
 docs/ReverseDnsResponseV23.md
+docs/ReverseWhoisCountResponse.md
 docs/ReverseWhoisResponse.md
+docs/ReverseWhoisV3Response.md
 docs/RiskCategory.md
 docs/Route.md
 docs/SignupFraudDetectionApi.md
@@ -109,6 +115,7 @@ docs/SslCertificatePolicy.md
 docs/SslExtensionsInfo.md
 docs/SslPublicKeyInfo.md
 docs/SslResponse.md
+docs/SslResponseV2.md
 docs/SslUnitInfo.md
 docs/Subdomain.md
 docs/SubdomainsApi.md
@@ -127,6 +134,7 @@ docs/WhoisHistoricalItem.md
 docs/WhoisHistoricalResponse.md
 docs/WhoisOrganization.md
 docs/WhoisPerson.md
+docs/WhoisRecordV3.md
 docs/WhoisResponse.md
 docs/WhoisRole.md
 git_push.sh
@@ -197,6 +205,7 @@ src/main/java/com/whoisfreaks/client/model/BulkWhoisRequest.java
 src/main/java/com/whoisfreaks/client/model/BulkWhoisResponse.java
 src/main/java/com/whoisfreaks/client/model/ContactDetail.java
 src/main/java/com/whoisfreaks/client/model/ContactDetailsResponse.java
+src/main/java/com/whoisfreaks/client/model/ContactV3.java
 src/main/java/com/whoisfreaks/client/model/CountryMetadata.java
 src/main/java/com/whoisfreaks/client/model/Currency.java
 src/main/java/com/whoisfreaks/client/model/DatabaseFileStatus.java
@@ -213,6 +222,7 @@ src/main/java/com/whoisfreaks/client/model/DomainAvailabilityResponse.java
 src/main/java/com/whoisfreaks/client/model/DomainReputationInput.java
 src/main/java/com/whoisfreaks/client/model/DomainReputationResponse.java
 src/main/java/com/whoisfreaks/client/model/EligibilityInfo.java
+src/main/java/com/whoisfreaks/client/model/EligibilityInfoV3.java
 src/main/java/com/whoisfreaks/client/model/ErrorResponse.java
 src/main/java/com/whoisfreaks/client/model/EvidenceSummary.java
 src/main/java/com/whoisfreaks/client/model/GeoAsn.java
@@ -233,6 +243,7 @@ src/main/java/com/whoisfreaks/client/model/NewlyStatus.java
 src/main/java/com/whoisfreaks/client/model/PersonalInformation.java
 src/main/java/com/whoisfreaks/client/model/PivotMatch.java
 src/main/java/com/whoisfreaks/client/model/RegistrarInformation.java
+src/main/java/com/whoisfreaks/client/model/RegistrarInformationV3.java
 src/main/java/com/whoisfreaks/client/model/RegistryData.java
 src/main/java/com/whoisfreaks/client/model/RelatedIoc.java
 src/main/java/com/whoisfreaks/client/model/ReputationIndicators.java
@@ -240,10 +251,13 @@ src/main/java/com/whoisfreaks/client/model/ReputationIntelligence.java
 src/main/java/com/whoisfreaks/client/model/ReputationSignal.java
 src/main/java/com/whoisfreaks/client/model/ReputationSignals.java
 src/main/java/com/whoisfreaks/client/model/ResellerContact.java
+src/main/java/com/whoisfreaks/client/model/ResellerContactV3.java
 src/main/java/com/whoisfreaks/client/model/ReverseDnsResponse.java
 src/main/java/com/whoisfreaks/client/model/ReverseDnsResponseV22.java
 src/main/java/com/whoisfreaks/client/model/ReverseDnsResponseV23.java
+src/main/java/com/whoisfreaks/client/model/ReverseWhoisCountResponse.java
 src/main/java/com/whoisfreaks/client/model/ReverseWhoisResponse.java
+src/main/java/com/whoisfreaks/client/model/ReverseWhoisV3Response.java
 src/main/java/com/whoisfreaks/client/model/RiskCategory.java
 src/main/java/com/whoisfreaks/client/model/Route.java
 src/main/java/com/whoisfreaks/client/model/SignupFraudDomain.java
@@ -262,6 +276,7 @@ src/main/java/com/whoisfreaks/client/model/SslCertificatePolicy.java
 src/main/java/com/whoisfreaks/client/model/SslExtensionsInfo.java
 src/main/java/com/whoisfreaks/client/model/SslPublicKeyInfo.java
 src/main/java/com/whoisfreaks/client/model/SslResponse.java
+src/main/java/com/whoisfreaks/client/model/SslResponseV2.java
 src/main/java/com/whoisfreaks/client/model/SslUnitInfo.java
 src/main/java/com/whoisfreaks/client/model/Subdomain.java
 src/main/java/com/whoisfreaks/client/model/SubdomainsResponse.java
@@ -277,6 +292,7 @@ src/main/java/com/whoisfreaks/client/model/WhoisHistoricalItem.java
 src/main/java/com/whoisfreaks/client/model/WhoisHistoricalResponse.java
 src/main/java/com/whoisfreaks/client/model/WhoisOrganization.java
 src/main/java/com/whoisfreaks/client/model/WhoisPerson.java
+src/main/java/com/whoisfreaks/client/model/WhoisRecordV3.java
 src/main/java/com/whoisfreaks/client/model/WhoisResponse.java
 src/main/java/com/whoisfreaks/client/model/WhoisRole.java
 src/test/java/com/whoisfreaks/client/api/AccountApiTest.java
@@ -320,6 +336,7 @@ src/test/java/com/whoisfreaks/client/model/BulkWhoisRequestTest.java
 src/test/java/com/whoisfreaks/client/model/BulkWhoisResponseTest.java
 src/test/java/com/whoisfreaks/client/model/ContactDetailTest.java
 src/test/java/com/whoisfreaks/client/model/ContactDetailsResponseTest.java
+src/test/java/com/whoisfreaks/client/model/ContactV3Test.java
 src/test/java/com/whoisfreaks/client/model/CountryMetadataTest.java
 src/test/java/com/whoisfreaks/client/model/CurrencyTest.java
 src/test/java/com/whoisfreaks/client/model/DatabaseFileStatusTest.java
@@ -336,6 +353,7 @@ src/test/java/com/whoisfreaks/client/model/DomainAvailabilityResponseTest.java
 src/test/java/com/whoisfreaks/client/model/DomainReputationInputTest.java
 src/test/java/com/whoisfreaks/client/model/DomainReputationResponseTest.java
 src/test/java/com/whoisfreaks/client/model/EligibilityInfoTest.java
+src/test/java/com/whoisfreaks/client/model/EligibilityInfoV3Test.java
 src/test/java/com/whoisfreaks/client/model/ErrorResponseTest.java
 src/test/java/com/whoisfreaks/client/model/EvidenceSummaryTest.java
 src/test/java/com/whoisfreaks/client/model/GeoAsnTest.java
@@ -356,6 +374,7 @@ src/test/java/com/whoisfreaks/client/model/NewlyStatusTest.java
 src/test/java/com/whoisfreaks/client/model/PersonalInformationTest.java
 src/test/java/com/whoisfreaks/client/model/PivotMatchTest.java
 src/test/java/com/whoisfreaks/client/model/RegistrarInformationTest.java
+src/test/java/com/whoisfreaks/client/model/RegistrarInformationV3Test.java
 src/test/java/com/whoisfreaks/client/model/RegistryDataTest.java
 src/test/java/com/whoisfreaks/client/model/RelatedIocTest.java
 src/test/java/com/whoisfreaks/client/model/ReputationIndicatorsTest.java
@@ -363,10 +382,13 @@ src/test/java/com/whoisfreaks/client/model/ReputationIntelligenceTest.java
 src/test/java/com/whoisfreaks/client/model/ReputationSignalTest.java
 src/test/java/com/whoisfreaks/client/model/ReputationSignalsTest.java
 src/test/java/com/whoisfreaks/client/model/ResellerContactTest.java
+src/test/java/com/whoisfreaks/client/model/ResellerContactV3Test.java
 src/test/java/com/whoisfreaks/client/model/ReverseDnsResponseTest.java
 src/test/java/com/whoisfreaks/client/model/ReverseDnsResponseV22Test.java
 src/test/java/com/whoisfreaks/client/model/ReverseDnsResponseV23Test.java
+src/test/java/com/whoisfreaks/client/model/ReverseWhoisCountResponseTest.java
 src/test/java/com/whoisfreaks/client/model/ReverseWhoisResponseTest.java
+src/test/java/com/whoisfreaks/client/model/ReverseWhoisV3ResponseTest.java
 src/test/java/com/whoisfreaks/client/model/RiskCategoryTest.java
 src/test/java/com/whoisfreaks/client/model/RouteTest.java
 src/test/java/com/whoisfreaks/client/model/SignupFraudDomainReputationPivotMatchesInnerTest.java
@@ -385,6 +407,7 @@ src/test/java/com/whoisfreaks/client/model/SslCertificateTest.java
 src/test/java/com/whoisfreaks/client/model/SslExtensionsInfoTest.java
 src/test/java/com/whoisfreaks/client/model/SslPublicKeyInfoTest.java
 src/test/java/com/whoisfreaks/client/model/SslResponseTest.java
+src/test/java/com/whoisfreaks/client/model/SslResponseV2Test.java
 src/test/java/com/whoisfreaks/client/model/SslUnitInfoTest.java
 src/test/java/com/whoisfreaks/client/model/SubdomainTest.java
 src/test/java/com/whoisfreaks/client/model/SubdomainsResponseTest.java
@@ -400,5 +423,6 @@ src/test/java/com/whoisfreaks/client/model/WhoisHistoricalItemTest.java
 src/test/java/com/whoisfreaks/client/model/WhoisHistoricalResponseTest.java
 src/test/java/com/whoisfreaks/client/model/WhoisOrganizationTest.java
 src/test/java/com/whoisfreaks/client/model/WhoisPersonTest.java
+src/test/java/com/whoisfreaks/client/model/WhoisRecordV3Test.java
 src/test/java/com/whoisfreaks/client/model/WhoisResponseTest.java
 src/test/java/com/whoisfreaks/client/model/WhoisRoleTest.java

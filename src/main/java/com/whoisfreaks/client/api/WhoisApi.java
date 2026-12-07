@@ -30,7 +30,9 @@ import java.io.IOException;
 import com.whoisfreaks.client.model.BulkWhoisRequest;
 import com.whoisfreaks.client.model.BulkWhoisResponse;
 import com.whoisfreaks.client.model.ErrorResponse;
+import com.whoisfreaks.client.model.ReverseWhoisCountResponse;
 import com.whoisfreaks.client.model.ReverseWhoisResponse;
+import com.whoisfreaks.client.model.ReverseWhoisV3Response;
 import com.whoisfreaks.client.model.WhoisHistoricalResponse;
 import com.whoisfreaks.client.model.WhoisResponse;
 
@@ -682,6 +684,349 @@ public class WhoisApi {
 
         okhttp3.Call localVarCall = whoisReverseValidateBeforeCall(keyword, page, format, email, owner, company, mode, exact, _callback);
         Type localVarReturnType = new TypeToken<ReverseWhoisResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for whoisReverseCount
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to registrant)
+     * @param format  (optional, default to json)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Number of matching domains </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call whoisReverseCountCall(String keyword, String email, String owner, String company, String mode, Boolean exact, String includes, String format, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v2.0/whois/reverse/count";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (keyword != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("keyword", keyword));
+        }
+
+        if (email != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("email", email));
+        }
+
+        if (owner != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("owner", owner));
+        }
+
+        if (company != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("company", company));
+        }
+
+        if (mode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("mode", mode));
+        }
+
+        if (exact != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("exact", exact));
+        }
+
+        if (includes != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("includes", includes));
+        }
+
+        if (format != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call whoisReverseCountValidateBeforeCall(String keyword, String email, String owner, String company, String mode, Boolean exact, String includes, String format, final ApiCallback _callback) throws ApiException {
+        return whoisReverseCountCall(keyword, email, owner, company, mode, exact, includes, format, _callback);
+
+    }
+
+    /**
+     * Count reverse WHOIS matches
+     * Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to registrant)
+     * @param format  (optional, default to json)
+     * @return ReverseWhoisCountResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Number of matching domains </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ReverseWhoisCountResponse whoisReverseCount(String keyword, String email, String owner, String company, String mode, Boolean exact, String includes, String format) throws ApiException {
+        ApiResponse<ReverseWhoisCountResponse> localVarResp = whoisReverseCountWithHttpInfo(keyword, email, owner, company, mode, exact, includes, format);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Count reverse WHOIS matches
+     * Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to registrant)
+     * @param format  (optional, default to json)
+     * @return ApiResponse&lt;ReverseWhoisCountResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Number of matching domains </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ReverseWhoisCountResponse> whoisReverseCountWithHttpInfo(String keyword, String email, String owner, String company, String mode, Boolean exact, String includes, String format) throws ApiException {
+        okhttp3.Call localVarCall = whoisReverseCountValidateBeforeCall(keyword, email, owner, company, mode, exact, includes, format, null);
+        Type localVarReturnType = new TypeToken<ReverseWhoisCountResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Count reverse WHOIS matches (asynchronously)
+     * Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+     * @param keyword Domain keyword to search for. Matches every domain that contains it unless exact is true. (optional)
+     * @param email Email address in the WHOIS record, matched exactly or with * as a wildcard. (optional)
+     * @param owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param company Company name in the WHOIS record. Matched as a phrase unless exact is true. (optional)
+     * @param mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (optional, default to default)
+     * @param exact Set true to match keyword, owner or company exactly. Defaults to false. (optional, default to false)
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (optional, default to registrant)
+     * @param format  (optional, default to json)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Number of matching domains </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call whoisReverseCountAsync(String keyword, String email, String owner, String company, String mode, Boolean exact, String includes, String format, final ApiCallback<ReverseWhoisCountResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = whoisReverseCountValidateBeforeCall(keyword, email, owner, company, mode, exact, includes, format, _callback);
+        Type localVarReturnType = new TypeToken<ReverseWhoisCountResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for whoisReverseV3
+     * @param email Email address to search for, matched exactly or with * as a wildcard. (required)
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to registrant)
+     * @param pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param format  (optional, default to json)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Reverse WHOIS results (cursor paginated) </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call whoisReverseV3Call(String email, String includes, String pageToken, String format, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/v3.0/whois/reverse";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (email != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("email", email));
+        }
+
+        if (includes != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("includes", includes));
+        }
+
+        if (pageToken != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("pageToken", pageToken));
+        }
+
+        if (format != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call whoisReverseV3ValidateBeforeCall(String email, String includes, String pageToken, String format, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'email' is set
+        if (email == null) {
+            throw new ApiException("Missing the required parameter 'email' when calling whoisReverseV3(Async)");
+        }
+
+        return whoisReverseV3Call(email, includes, pageToken, format, _callback);
+
+    }
+
+    /**
+     * Reverse WHOIS lookup by email (v3.0)
+     * Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+     * @param email Email address to search for, matched exactly or with * as a wildcard. (required)
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to registrant)
+     * @param pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param format  (optional, default to json)
+     * @return ReverseWhoisV3Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Reverse WHOIS results (cursor paginated) </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ReverseWhoisV3Response whoisReverseV3(String email, String includes, String pageToken, String format) throws ApiException {
+        ApiResponse<ReverseWhoisV3Response> localVarResp = whoisReverseV3WithHttpInfo(email, includes, pageToken, format);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Reverse WHOIS lookup by email (v3.0)
+     * Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+     * @param email Email address to search for, matched exactly or with * as a wildcard. (required)
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to registrant)
+     * @param pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param format  (optional, default to json)
+     * @return ApiResponse&lt;ReverseWhoisV3Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Reverse WHOIS results (cursor paginated) </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ReverseWhoisV3Response> whoisReverseV3WithHttpInfo(String email, String includes, String pageToken, String format) throws ApiException {
+        okhttp3.Call localVarCall = whoisReverseV3ValidateBeforeCall(email, includes, pageToken, format, null);
+        Type localVarReturnType = new TypeToken<ReverseWhoisV3Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Reverse WHOIS lookup by email (v3.0) (asynchronously)
+     * Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+     * @param email Email address to search for, matched exactly or with * as a wildcard. (required)
+     * @param includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (optional, default to registrant)
+     * @param pageToken nextPageToken from the previous response. Leave out for the first page. (optional)
+     * @param format  (optional, default to json)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Reverse WHOIS results (cursor paginated) </td><td>  -  </td></tr>
+        <tr><td> 4XX </td><td> Error response (4XX) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call whoisReverseV3Async(String email, String includes, String pageToken, String format, final ApiCallback<ReverseWhoisV3Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = whoisReverseV3ValidateBeforeCall(email, includes, pageToken, format, _callback);
+        Type localVarReturnType = new TypeToken<ReverseWhoisV3Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

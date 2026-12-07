@@ -109,6 +109,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.BulkWhoisResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ContactDetail.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ContactDetailsResponse.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ContactV3.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.CountryMetadata.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.Currency.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.DatabaseFileStatus.CustomTypeAdapterFactory());
@@ -125,6 +126,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.DomainReputationInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.DomainReputationResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.EligibilityInfo.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.EligibilityInfoV3.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ErrorResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.EvidenceSummary.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.GeoAsn.CustomTypeAdapterFactory());
@@ -145,6 +147,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.PersonalInformation.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.PivotMatch.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.RegistrarInformation.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.RegistrarInformationV3.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.RegistryData.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.RelatedIoc.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ReputationIndicators.CustomTypeAdapterFactory());
@@ -152,10 +155,13 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ReputationSignal.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ReputationSignals.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ResellerContact.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ResellerContactV3.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ReverseDnsResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ReverseDnsResponseV22.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ReverseDnsResponseV23.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ReverseWhoisCountResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ReverseWhoisResponse.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.ReverseWhoisV3Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.RiskCategory.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.Route.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.SignupFraudDomain.CustomTypeAdapterFactory());
@@ -174,6 +180,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.SslExtensionsInfo.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.SslPublicKeyInfo.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.SslResponse.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.SslResponseV2.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.SslUnitInfo.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.Subdomain.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.SubdomainsResponse.CustomTypeAdapterFactory());
@@ -189,6 +196,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.WhoisHistoricalResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.WhoisOrganization.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.WhoisPerson.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.WhoisRecordV3.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.WhoisResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.whoisfreaks.client.model.WhoisRole.CustomTypeAdapterFactory());
         gson = gsonBuilder.create();

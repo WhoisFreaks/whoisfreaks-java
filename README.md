@@ -61,14 +61,14 @@ Maven:
 <dependency>
   <groupId>com.whoisfreaks</groupId>
   <artifactId>whoisfreaks</artifactId>
-  <version>0.26.0</version>
+  <version>0.27.0</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-implementation "com.whoisfreaks:whoisfreaks:0.26.0"
+implementation "com.whoisfreaks:whoisfreaks:0.27.0"
 ```
 
 ## Get an API key

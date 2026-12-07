@@ -16,6 +16,7 @@ package com.whoisfreaks.client.api;
 import com.whoisfreaks.client.ApiException;
 import com.whoisfreaks.client.model.ErrorResponse;
 import com.whoisfreaks.client.model.SslResponse;
+import com.whoisfreaks.client.model.SslResponseV2;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -46,6 +47,23 @@ public class SslApiTest {
         Boolean sslRaw = null;
         String format = null;
         SslResponse response = api.sslLookup(domainName, chain, sslRaw, format);
+        // TODO: test validations
+    }
+
+    /**
+     * SSL certificate lookup (v2.0)
+     *
+     * Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void sslLookupV2Test() throws ApiException {
+        String domainName = null;
+        Boolean chain = null;
+        Boolean sslRaw = null;
+        String format = null;
+        SslResponseV2 response = api.sslLookupV2(domainName, chain, sslRaw, format);
         // TODO: test validations
     }
 

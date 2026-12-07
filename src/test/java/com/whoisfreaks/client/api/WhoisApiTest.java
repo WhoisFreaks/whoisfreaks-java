@@ -17,7 +17,9 @@ import com.whoisfreaks.client.ApiException;
 import com.whoisfreaks.client.model.BulkWhoisRequest;
 import com.whoisfreaks.client.model.BulkWhoisResponse;
 import com.whoisfreaks.client.model.ErrorResponse;
+import com.whoisfreaks.client.model.ReverseWhoisCountResponse;
 import com.whoisfreaks.client.model.ReverseWhoisResponse;
+import com.whoisfreaks.client.model.ReverseWhoisV3Response;
 import com.whoisfreaks.client.model.WhoisHistoricalResponse;
 import com.whoisfreaks.client.model.WhoisResponse;
 import org.junit.jupiter.api.Disabled;
@@ -99,6 +101,44 @@ public class WhoisApiTest {
         String mode = null;
         Boolean exact = null;
         ReverseWhoisResponse response = api.whoisReverse(keyword, page, format, email, owner, company, mode, exact);
+        // TODO: test validations
+    }
+
+    /**
+     * Count reverse WHOIS matches
+     *
+     * Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void whoisReverseCountTest() throws ApiException {
+        String keyword = null;
+        String email = null;
+        String owner = null;
+        String company = null;
+        String mode = null;
+        Boolean exact = null;
+        String includes = null;
+        String format = null;
+        ReverseWhoisCountResponse response = api.whoisReverseCount(keyword, email, owner, company, mode, exact, includes, format);
+        // TODO: test validations
+    }
+
+    /**
+     * Reverse WHOIS lookup by email (v3.0)
+     *
+     * Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void whoisReverseV3Test() throws ApiException {
+        String email = null;
+        String includes = null;
+        String pageToken = null;
+        String format = null;
+        ReverseWhoisV3Response response = api.whoisReverseV3(email, includes, pageToken, format);
         // TODO: test validations
     }
 
